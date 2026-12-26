@@ -1,0 +1,10 @@
+---
+apiVersion: telemetry.istio.io/v1
+kind: Telemetry
+metadata:
+  name: demo-access-logs
+  namespace: istio-demo
+spec:
+  accessLogging:
+  - providers:
+    - name: envoy

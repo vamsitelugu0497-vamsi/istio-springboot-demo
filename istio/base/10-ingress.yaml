@@ -1,0 +1,106 @@
+---
+apiVersion: networking.istio.io/v1
+kind: Gateway
+metadata:
+  name: demo-gateway
+  namespace: istio-demo
+spec:
+  selector:
+    istio: ingressgateway
+  servers:
+  - port:
+      number: 80
+      name: http
+      protocol: HTTP
+    hosts:
+    - '*'
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: demo-ingress
+  namespace: istio-demo
+spec:
+  hosts:
+  - '*'
+  gateways:
+  - demo-gateway
+  http:
+  - name: customer
+    match:
+    - uri:
+        prefix: /customers/
+    - uri:
+        exact: /customers
+    route:
+    - destination:
+        host: customer-service.istio-demo.svc.cluster.local
+        port:
+          number: 8080
+    retries:
+      attempts: 0
+  - name: catalog
+    match:
+    - uri:
+        prefix: /catalog/
+    - uri:
+        exact: /catalog
+    route:
+    - destination:
+        host: catalog-service.istio-demo.svc.cluster.local
+        port:
+          number: 8080
+    retries:
+      attempts: 0
+  - name: inventory
+    match:
+    - uri:
+        prefix: /inventory/
+    - uri:
+        exact: /inventory
+    route:
+    - destination:
+        host: inventory-service.istio-demo.svc.cluster.local
+        port:
+          number: 8080
+    retries:
+      attempts: 0
+  - name: cart
+    match:
+    - uri:
+        prefix: /carts/
+    - uri:
+        exact: /carts
+    route:
+    - destination:
+        host: cart-service.istio-demo.svc.cluster.local
+        port:
+          number: 8080
+    retries:
+      attempts: 0
+  - name: order
+    match:
+    - uri:
+        prefix: /orders/
+    - uri:
+        exact: /orders
+    route:
+    - destination:
+        host: order-service.istio-demo.svc.cluster.local
+        port:
+          number: 8080
+    retries:
+      attempts: 0
+  - name: recommendation
+    match:
+    - uri:
+        prefix: /recommendations/
+    - uri:
+        exact: /recommendations
+    route:
+    - destination:
+        host: recommendation-service.istio-demo.svc.cluster.local
+        port:
+          number: 8080
+    retries:
+      attempts: 0

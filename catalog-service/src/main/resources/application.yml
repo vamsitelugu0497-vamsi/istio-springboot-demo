@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: catalog-service
+server:
+  port: 8080
+  error:
+    include-message: always
+  shutdown: graceful
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+demo:
+  version: ${SERVICE_VERSION:v1}

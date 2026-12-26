@@ -1,0 +1,287 @@
+istio-springboot-demo/
+├── cart-service/
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/
+│   │   │   │   └── io/
+│   │   │   │       └── demo/
+│   │   │   │           └── istio/
+│   │   │   │               └── cart/
+│   │   │   │                   ├── CartApplication.java
+│   │   │   │                   └── CartController.java
+│   │   │   └── resources/
+│   │   │       └── application.yml
+│   │   └── test/
+│   │       ├── java/
+│   │       │   └── io/
+│   │       │       └── demo/
+│   │       │           └── istio/
+│   │       │               └── cart/
+│   │       │                   └── CartApplicationTest.java
+│   │       └── resources/
+│   │           └── mockito-extensions/
+│   │               └── org.mockito.plugins.MockMaker
+│   ├── .dockerignore
+│   ├── Dockerfile
+│   └── pom.xml
+├── catalog-service/
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/
+│   │   │   │   └── io/
+│   │   │   │       └── demo/
+│   │   │   │           └── istio/
+│   │   │   │               └── catalog/
+│   │   │   │                   ├── CatalogApplication.java
+│   │   │   │                   ├── CatalogController.java
+│   │   │   │                   └── MeshClient.java
+│   │   │   └── resources/
+│   │   │       └── application.yml
+│   │   └── test/
+│   │       ├── java/
+│   │       │   └── io/
+│   │       │       └── demo/
+│   │       │           └── istio/
+│   │       │               └── catalog/
+│   │       │                   ├── CatalogApplicationTest.java
+│   │       │                   └── CatalogFlowTest.java
+│   │       └── resources/
+│   │           └── mockito-extensions/
+│   │               └── org.mockito.plugins.MockMaker
+│   ├── .dockerignore
+│   ├── Dockerfile
+│   └── pom.xml
+├── customer-service/
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/
+│   │   │   │   └── io/
+│   │   │   │       └── demo/
+│   │   │   │           └── istio/
+│   │   │   │               └── customer/
+│   │   │   │                   ├── CustomerApplication.java
+│   │   │   │                   └── CustomerController.java
+│   │   │   └── resources/
+│   │   │       └── application.yml
+│   │   └── test/
+│   │       ├── java/
+│   │       │   └── io/
+│   │       │       └── demo/
+│   │       │           └── istio/
+│   │       │               └── customer/
+│   │       │                   └── CustomerApplicationTest.java
+│   │       └── resources/
+│   │           └── mockito-extensions/
+│   │               └── org.mockito.plugins.MockMaker
+│   ├── .dockerignore
+│   ├── Dockerfile
+│   └── pom.xml
+├── inventory-service/
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/
+│   │   │   │   └── io/
+│   │   │   │       └── demo/
+│   │   │   │           └── istio/
+│   │   │   │               └── inventory/
+│   │   │   │                   ├── InventoryApplication.java
+│   │   │   │                   └── InventoryController.java
+│   │   │   └── resources/
+│   │   │       └── application.yml
+│   │   └── test/
+│   │       ├── java/
+│   │       │   └── io/
+│   │       │       └── demo/
+│   │       │           └── istio/
+│   │       │               └── inventory/
+│   │       │                   └── InventoryApplicationTest.java
+│   │       └── resources/
+│   │           └── mockito-extensions/
+│   │               └── org.mockito.plugins.MockMaker
+│   ├── .dockerignore
+│   ├── Dockerfile
+│   └── pom.xml
+├── istio/
+│   ├── base/
+│   │   ├── 10-ingress.yaml
+│   │   ├── 20-pricing-subsets.yaml
+│   │   ├── 30-pricing-stable.yaml
+│   │   └── 40-access-logs.yaml
+│   └── labs/
+│       ├── 01-canary.yaml
+│       ├── 02-promote.yaml
+│       ├── 03-timeout-retry.yaml
+│       ├── 04-circuit-breaker.yaml
+│       ├── 05-fault.yaml
+│       ├── 06-strict-mtls.yaml
+│       └── 07-inventory-authorization.yaml
+├── k8s/
+│   ├── 00-namespace.yaml
+│   └── 10-services.yaml
+├── kind/
+│   └── cluster.yaml
+├── notification-service/
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/
+│   │   │   │   └── io/
+│   │   │   │       └── demo/
+│   │   │   │           └── istio/
+│   │   │   │               └── notification/
+│   │   │   │                   ├── NotificationApplication.java
+│   │   │   │                   └── NotificationController.java
+│   │   │   └── resources/
+│   │   │       └── application.yml
+│   │   └── test/
+│   │       ├── java/
+│   │       │   └── io/
+│   │       │       └── demo/
+│   │       │           └── istio/
+│   │       │               └── notification/
+│   │       │                   └── NotificationApplicationTest.java
+│   │       └── resources/
+│   │           └── mockito-extensions/
+│   │               └── org.mockito.plugins.MockMaker
+│   ├── .dockerignore
+│   ├── Dockerfile
+│   └── pom.xml
+├── order-service/
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/
+│   │   │   │   └── io/
+│   │   │   │       └── demo/
+│   │   │   │           └── istio/
+│   │   │   │               └── order/
+│   │   │   │                   ├── MeshClient.java
+│   │   │   │                   ├── OrderApplication.java
+│   │   │   │                   └── OrderController.java
+│   │   │   └── resources/
+│   │   │       └── application.yml
+│   │   └── test/
+│   │       ├── java/
+│   │       │   └── io/
+│   │       │       └── demo/
+│   │       │           └── istio/
+│   │       │               └── order/
+│   │       │                   ├── OrderApplicationTest.java
+│   │       │                   └── OrderFlowTest.java
+│   │       └── resources/
+│   │           └── mockito-extensions/
+│   │               └── org.mockito.plugins.MockMaker
+│   ├── .dockerignore
+│   ├── Dockerfile
+│   └── pom.xml
+├── payment-service/
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/
+│   │   │   │   └── io/
+│   │   │   │       └── demo/
+│   │   │   │           └── istio/
+│   │   │   │               └── payment/
+│   │   │   │                   ├── PaymentApplication.java
+│   │   │   │                   └── PaymentController.java
+│   │   │   └── resources/
+│   │   │       └── application.yml
+│   │   └── test/
+│   │       ├── java/
+│   │       │   └── io/
+│   │       │       └── demo/
+│   │       │           └── istio/
+│   │       │               └── payment/
+│   │       │                   └── PaymentApplicationTest.java
+│   │       └── resources/
+│   │           └── mockito-extensions/
+│   │               └── org.mockito.plugins.MockMaker
+│   ├── .dockerignore
+│   ├── Dockerfile
+│   └── pom.xml
+├── pricing-service/
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/
+│   │   │   │   └── io/
+│   │   │   │       └── demo/
+│   │   │   │           └── istio/
+│   │   │   │               └── pricing/
+│   │   │   │                   ├── PricingApplication.java
+│   │   │   │                   └── PricingController.java
+│   │   │   └── resources/
+│   │   │       └── application.yml
+│   │   └── test/
+│   │       ├── java/
+│   │       │   └── io/
+│   │       │       └── demo/
+│   │       │           └── istio/
+│   │       │               └── pricing/
+│   │       │                   ├── PricingApplicationTest.java
+│   │       │                   └── PricingV2Test.java
+│   │       └── resources/
+│   │           └── mockito-extensions/
+│   │               └── org.mockito.plugins.MockMaker
+│   ├── .dockerignore
+│   ├── Dockerfile
+│   └── pom.xml
+├── recommendation-service/
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/
+│   │   │   │   └── io/
+│   │   │   │       └── demo/
+│   │   │   │           └── istio/
+│   │   │   │               └── recommendation/
+│   │   │   │                   ├── MeshClient.java
+│   │   │   │                   ├── RecommendationApplication.java
+│   │   │   │                   └── RecommendationController.java
+│   │   │   └── resources/
+│   │   │       └── application.yml
+│   │   └── test/
+│   │       ├── java/
+│   │       │   └── io/
+│   │       │       └── demo/
+│   │       │           └── istio/
+│   │       │               └── recommendation/
+│   │       │                   ├── RecommendationApplicationTest.java
+│   │       │                   └── RecommendationFlowTest.java
+│   │       └── resources/
+│   │           └── mockito-extensions/
+│   │               └── org.mockito.plugins.MockMaker
+│   ├── .dockerignore
+│   ├── Dockerfile
+│   └── pom.xml
+├── scripts/
+│   ├── build-images.sh
+│   ├── deploy.sh
+│   ├── load-images.sh
+│   └── smoke-test.sh
+├── shipping-service/
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/
+│   │   │   │   └── io/
+│   │   │   │       └── demo/
+│   │   │   │           └── istio/
+│   │   │   │               └── shipping/
+│   │   │   │                   ├── ShippingApplication.java
+│   │   │   │                   └── ShippingController.java
+│   │   │   └── resources/
+│   │   │       └── application.yml
+│   │   └── test/
+│   │       ├── java/
+│   │       │   └── io/
+│   │       │       └── demo/
+│   │       │           └── istio/
+│   │       │               └── shipping/
+│   │       │                   └── ShippingApplicationTest.java
+│   │       └── resources/
+│   │           └── mockito-extensions/
+│   │               └── org.mockito.plugins.MockMaker
+│   ├── .dockerignore
+│   ├── Dockerfile
+│   └── pom.xml
+├── .gitignore
+├── README.md
+├── TREE.txt
+├── VALIDATION.md
+└── pom.xml

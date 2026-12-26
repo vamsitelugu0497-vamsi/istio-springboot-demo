@@ -1,0 +1,53 @@
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: pricing-routing
+  namespace: istio-demo
+spec:
+  hosts:
+  - pricing-service.istio-demo.svc.cluster.local
+  gateways:
+  - mesh
+  http:
+  - name: retry-flaky-get
+    match:
+    - method:
+        exact: GET
+      uri:
+        regex: /prices/[^/]+/flaky
+    route:
+    - destination:
+        host: pricing-service.istio-demo.svc.cluster.local
+        port:
+          number: 8080
+        subset: v1
+    timeout: 2s
+    retries:
+      attempts: 2
+      perTryTimeout: 700ms
+      retryOn: 5xx,connect-failure,reset
+  - name: timeout-price-get
+    match:
+    - method:
+        exact: GET
+      uri:
+        prefix: /prices/
+    route:
+    - destination:
+        host: pricing-service.istio-demo.svc.cluster.local
+        port:
+          number: 8080
+        subset: v1
+    timeout: 750ms
+    retries:
+      attempts: 0
+  - name: stable
+    route:
+    - destination:
+        host: pricing-service.istio-demo.svc.cluster.local
+        port:
+          number: 8080
+        subset: v1
+    retries:
+      attempts: 0

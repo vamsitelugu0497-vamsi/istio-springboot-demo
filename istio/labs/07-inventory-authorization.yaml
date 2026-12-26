@@ -1,0 +1,25 @@
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: inventory-allow-callers
+  namespace: istio-demo
+spec:
+  selector:
+    matchLabels:
+      app: inventory-service
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals:
+        - cluster.local/ns/istio-demo/sa/catalog-service
+        - cluster.local/ns/istio-demo/sa/order-service
+    to:
+    - operation:
+        methods:
+        - GET
+        paths:
+        - /inventory/*
+        ports:
+        - '8080'
