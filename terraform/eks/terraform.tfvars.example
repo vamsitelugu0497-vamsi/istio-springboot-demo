@@ -1,0 +1,3 @@
+# Set to your actual current public IPv4 /32. Do not use an unrestricted CIDR.
+# The example address is reserved for documentation and will not work.
+admin_cidr = "203.0.113.10/32"

@@ -1,0 +1,16 @@
+# Match the existing istio/base/10-ingress.yaml Gateway selector.
+labels:
+  istio: ingressgateway
+# Keep this internal to avoid a cloud LoadBalancer charge.
+service:
+  type: ClusterIP
+autoscaling:
+  enabled: false
+replicaCount: 1
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: "1"
+    memory: 512Mi

@@ -1,0 +1,4 @@
+# Lightweight learning profile. Sidecar mode, not ambient.
+profile: demo
+meshConfig:
+  accessLogFile: /dev/stdout
